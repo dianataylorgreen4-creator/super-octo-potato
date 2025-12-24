@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Recruitment Opportunities</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  background: linear-gradient(135deg, #0b1f3a, #0f2f5c);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 36px;
+  max-width: 620px;
+  width: 94%;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+.logo { text-align: center; margin-bottom: 22px; }
+.logo img { height: 58px; }
+
+h1 { text-align: center; font-size: 1.4rem; margin-bottom: 8px; }
+.subtitle { text-align: center; font-size: 0.9rem; opacity: 0.9; margin-bottom: 24px; }
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+select {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.85rem;
+}
+
+details {
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.role-content {
+  font-size: 0.85rem;
+  margin-top: 12px;
+  opacity: 0.9;
+}
+
+.apply {
+  margin-top: 12px;
+  display: inline-block;
+  padding: 8px 18px;
+  background: #0a66c2;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.highlight {
+  outline: 2px solid #3b82f6;
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 12px;
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.08);
+  border-left: 3px solid #3b82f6;
+  display: none;
+}
+
+.progress {
+  margin-top: 26px;
+  height: 5px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #3b82f6;
+  transition: width 1s linear;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <div class="logo">
+    <img src="data:image/jpeg;base64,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" alt="Stravito">
+  </div>
+
+  <h1>Recruitment & Leadership Opportunities</h1>
+  <div class="subtitle">Explore roles across global talent acquisition and executive hiring</div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <select id="roleSelect">
+      <option value="">I am a…</option>
+      <option value="ta">Talent Acquisition Professional</option>
+      <option value="recruiter">Recruiter</option>
+      <option value="exec">Executive Search / Leadership</option>
+    </select>
+
+    <select>
+      <option>Remote / Hybrid / On-site</option>
+      <option>Remote</option>
+      <option>Hybrid</option>
+      <option>On-site</option>
+    </select>
+
+    <select>
+      <option>Region</option>
+      <option>Global</option>
+      <option>EMEA</option>
+      <option>Americas</option>
+      <option>APAC</option>
+    </select>
+  </div>
+
+  <!-- Roles -->
+  <details id="ta">
+    <summary>Talent Acquisition (All Levels)</summary>
+    <div class="role-content">
+      Strategic, data-driven hiring across corporate and technical functions.
+      <br>
+      <a class="apply" href="https://recruiterregeneration.com/" target="_blank">
+        Apply on LinkedIn
+      </a>
+    </div>
+  </details>
+
+  <details id="recruiter">
+    <summary>Recruiter (Agency, In-House, Contract)</summary>
+    <div class="role-content">
+      Full-cycle recruitment across diverse markets and disciplines.
+      <br>
+      <a class="apply" href="https://recruiterregeneration.com/" target="_blank">
+        Apply on LinkedIn
+      </a>
+    </div>
+  </details>
+
+  <details id="exec">
+    <summary>Executive Search & Leadership Hiring</summary>
+    <div class="role-content">
+      Confidential senior leadership and board-level appointments.
+      <br>
+      <a class="apply" href="https://recruiterregeneration.com/" target="_blank">
+        Express Interest via LinkedIn
+      </a>
+    </div>
+  </details>
+
+  <!-- NDA Notice -->
+  <div class="notice" id="nda">
+    🔐 This engagement may involve confidential or undisclosed leadership searches.
+    By proceeding, you acknowledge that information shared is subject to NDA
+    or confidentiality obligations, including LinkedIn InMail communications.
+  </div>
+
+  <!-- Redirect -->
+  <div class="progress">
+    <div class="progress-bar" id="bar"></div>
+  </div>
+
+  <div class="footer">
+    Redirecting in <strong><span id="seconds">5</span></strong> seconds
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const recruiter = params.get("recruiter") || "unknown";
+const source = params.get("source") || "direct";
+
+const roleSelect = document.getElementById("roleSelect");
+const nda = document.getElementById("nda");
+
+roleSelect.addEventListener("change", () => {
+  ["ta","recruiter","exec"].forEach(id => {
+    document.getElementById(id).classList.remove("highlight");
+  });
+
+  if (roleSelect.value) {
+    document.getElementById(roleSelect.value).classList.add("highlight");
+  }
+
+  nda.style.display = roleSelect.value === "exec" ? "block" : "none";
+});
+
+// Redirect with attribution
+let seconds = 60;
+const bar = document.getElementById("bar");
+
+const timer = setInterval(() => {
+  seconds--;
+  document.getElementById("seconds").textContent = seconds;
+  bar.style.width = ((5 - seconds) / 5) * 100 + "%";
+
+  if (seconds <= 0) {
+    clearInterval(timer);
+    window.location.replace(
+      `https://recruiterregeneration.com/?recruiter=${recruiter}&source=${source}`
+    );
+  }
+}, 1000);
+</script>
+</body>
+</html>
